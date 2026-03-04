@@ -8,15 +8,20 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import java.util.HashMap;
 import java.util.Map;
 
-@ExceptionHandler(value={MethodArgumentNotValidException.class})
 
-public ResponseEntity<Map<String,String>>handleValidationException(MethodArgumentNotValidException ex){
-    Map<String,String> errors = new HashMap<>();
-    for(FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
-        String fieldName = fieldError.getField();
-        String errorMessage = fieldError.getDefaultMessage();
-        errors.put(fieldName, errorMessage);
-    }
-    return ResponseEntity.badRequest().body(errors);
+
+public class GlobalExceptionHandler{
+    @ExceptionHandler(value={MethodArgumentNotValidException.class})
+
+    public ResponseEntity<Map<String,String>>handleValidationException(MethodArgumentNotValidException ex){
+        Map<String,String> errors = new HashMap<>();
+        for(FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
+            String fieldName = fieldError.getField();
+            String errorMessage = fieldError.getDefaultMessage();
+            errors.put(fieldName, errorMessage);
+        }
+        return ResponseEntity.badRequest().body(errors);
     }
 }
+
+
