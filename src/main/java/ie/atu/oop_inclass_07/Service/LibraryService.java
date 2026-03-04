@@ -8,13 +8,13 @@ import java.util.List;
 
 @Service
 public class LibraryService {
-    private final List<LoanData> loanData = new ArrayList<>();
+    private final List<LoanData> loanDataList = new ArrayList<>();
 
     public LoanData addLoanData(LoanData loanData) {
-        this.loanData.add(loanData);
+        loanDataList.add(loanData);
         return loanData;
     }
-    public List<LoanData> getLoanData() {
-        return loanData;
+    public List<LoanData> getAllLoanData() {
+        return loanDataList;
     }
 }
